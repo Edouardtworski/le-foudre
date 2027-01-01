@@ -33,3 +33,13 @@
 /* nom et logo : le bandeau remplace le titre de l'appli (le texte reste pour les lecteurs d'écran) */
 .brand{gap:4px}
 .brand .bw{display:block;width:232px;max-width:74vw;height:36px;background:url(bandeau.svg) center/contain no-repeat;font-size:0;letter-spacing:0;color:transparent;overflow:hidden}
+/* fenêtre du compte : onglets Créer un compte / Se connecter */
+#acctdlg .tabs{display:flex;margin:4px 0 14px;border:1.5px solid #1C2B4A;border-radius:10px;overflow:hidden}
+#acctdlg .tab{flex:1;min-height:44px;border:0;background:#fff;color:#1C2B4A;font:inherit;font-weight:600;font-size:14px}
+#acctdlg .tab.on{background:#1C2B4A;color:#fff}
+#acctdlg .field{display:flex;flex-direction:column;gap:4px}
+#acctdlg label small{font-weight:400;color:#4A5670}
+#acctdlg .pw{display:flex;align-items:center;gap:6px}
+#acctdlg .pw input{flex:1;min-width:0}
+#acctdlg .pw .textlink{flex:none;min-height:48px;font-size:13px}
+#acctdlg .amsg{font-size:14px}

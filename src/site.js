@@ -16,7 +16,9 @@
     TABLE = "cave_items",
     KEYS = ["chartreuse-v2", "chartreuse-bottles", "chartreuse-wish", "chartreuse-orders", "chartreuse-magasin", "chartreuse-dbmerge1", "chartreuse-dbmergeW"],
     OWNER = "foudre-compte",
-    ADULT = "foudre-majeur";
+    KNOWN = "foudre-deja",
+    ADULT = "foudre-majeur",
+    MODE = "up";
   function $(id) { return document.getElementById(id); }
   function el(tag, attrs, html) {
     var e = document.createElement(tag);
@@ -144,6 +146,7 @@
       return;
     }
     lsSet(OWNER, user.id);
+    lsSet(KNOWN, "1");
     bar();
     if (started) return;
     started = true;
@@ -158,7 +161,7 @@
     if (!b) return;
     b.innerHTML = USER
       ? '<span class="who">' + esc(USER.email || "Mon compte") + '</span><button class="textlink" type="button" data-acct="open">Mon compte</button>'
-      : '<span class="who">Ma cave reste sur cet appareil.</span><button class="textlink" type="button" data-acct="open">Se connecter</button>';
+      : '<span class="who">Ma cave reste sur cet appareil.</span><button class="textlink" type="button" data-acct="open">' + (lsGet(KNOWN) === "1" ? "Se connecter" : "Créer un compte") + "</button>";
   }
   function dlg() {
     var d = $("acctdlg");
@@ -175,14 +178,24 @@
     if (!d.open) { try { d.showModal(); } catch (e) { d.setAttribute("open", ""); } }
   }
   function amsg(m, bad) { var e = $("amsg"); if (e) { e.textContent = m; e.className = "amsg" + (bad ? " bad" : ""); } }
-  function formIn() {
-    show('<h2 id="accth">Mon compte</h2><p class="sub">Un compte garde votre cave et vos alertes, et les retrouve sur tous vos appareils.</p>' +
-      '<form id="aform" novalidate><label>Adresse e-mail<input id="amail" type="email" autocomplete="email" required></label>' +
-      '<label>Mot de passe<input id="apass" type="password" autocomplete="current-password" minlength="8" required></label>' +
-      '<label class="chk"><input id="a18" type="checkbox"><span>J\'ai 18 ans ou plus et j\'accepte les <a href="legal.html#conditions" target="_blank" rel="noopener">conditions d\'utilisation</a> (à cocher pour créer un compte)</span></label>' +
-      '<button class="cta" type="submit" data-acct="in">Se connecter</button>' +
-      '<button class="cta ghost" type="button" data-acct="up">Créer mon compte</button>' +
-      '<button class="textlink" type="button" data-acct="forgot">Mot de passe oublié</button></form>');
+  function formIn(mode) {
+    var m0 = ($("amail") || {}).value || "", p0 = ($("apass") || {}).value || "";
+    MODE = mode || (lsGet(KNOWN) === "1" ? "in" : "up");
+    var up = MODE === "up";
+    show('<h2 id="accth">Mon compte</h2>' +
+      '<div class="tabs"><button type="button" class="tab' + (up ? " on" : "") + '" data-acct="tab-up" aria-pressed="' + up + '">Créer un compte</button>' +
+      '<button type="button" class="tab' + (up ? "" : " on") + '" data-acct="tab-in" aria-pressed="' + !up + '">Se connecter</button></div>' +
+      '<p class="sub">' + (up ? "Un compte garde votre cave et vos alertes, et les retrouve sur tous vos appareils." : "Retrouvez votre cave et vos alertes sur cet appareil.") + "</p>" +
+      '<form id="aform" novalidate><div class="field"><label for="amail">Adresse e-mail</label>' +
+      '<input id="amail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>' +
+      '<div class="field"><label for="apass">Mot de passe' + (up ? " <small>(8 caractères ou plus)</small>" : "") + "</label>" +
+      '<span class="pw"><input id="apass" type="password" autocomplete="' + (up ? "new-password" : "current-password") + '">' +
+      '<button class="textlink" type="button" data-acct="eye">Afficher</button></span></div>' +
+      (up ? '<label class="chk"><input id="a18" type="checkbox"><span>J\'ai 18 ans ou plus et j\'accepte les <a href="legal.html#conditions" target="_blank" rel="noopener">conditions d\'utilisation</a></span></label>' : "") +
+      '<button class="cta" type="submit" data-acct="' + (up ? "up" : "in") + '">' + (up ? "Créer mon compte" : "Se connecter") + "</button>" +
+      (up ? "" : '<button class="textlink" type="button" data-acct="forgot">Mot de passe oublié</button>') + "</form>");
+    if (m0) $("amail").value = m0;
+    if (p0) $("apass").value = p0;
   }
   function formMe() {
     show('<h2 id="accth">Mon compte</h2><p class="sub">Connecté : <b>' + esc(USER.email || "") + "</b>. Votre cave et vos alertes sont sauvegardées.</p>" +
@@ -193,27 +206,41 @@
     show('<h2 id="accth">Nouveau mot de passe</h2><form id="aform" novalidate><label>Nouveau mot de passe (8 caractères ou plus)<input id="apass" type="password" autocomplete="new-password" minlength="8" required></label>' +
       '<button class="cta" type="submit" data-acct="newpass">Enregistrer</button></form>');
   }
-  function creds(needAdult) {
-    var m = ($("amail") || {}).value || "", p = ($("apass") || {}).value || "";
-    m = m.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { amsg("Adresse e-mail à vérifier.", 1); return null; }
-    if (p.length < 8) { amsg("Mot de passe : 8 caractères ou plus.", 1); return null; }
-    if (needAdult && !($("a18") || {}).checked) { amsg("Cochez la case : le site est réservé aux adultes.", 1); return null; }
+  function creds(up) {
+    var em = $("amail"), pw = $("apass");
+    var m = ((em || {}).value || "").trim(), p = (pw || {}).value || "";
+    function bad(t, f) { amsg(t, 1); try { if (f) f.focus(); } catch (e) {} return null; }
+    if (!m) return bad("Écrivez votre adresse e-mail dans la première case.", em);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return bad("Cette adresse e-mail est incomplète.", em);
+    if (!p) return bad(up ? "Choisissez un mot de passe (8 caractères ou plus)." : "Écrivez votre mot de passe.", pw);
+    if (up && p.length < 8) return bad("Mot de passe trop court : 8 caractères ou plus.", pw);
+    if (up && !($("a18") || {}).checked) return bad("Cochez la case : le site est réservé aux adultes.", null);
     return { email: m, password: p };
   }
   function here() { return location.origin + location.pathname; }
   function why(e) {
     var m = String((e && e.message) || e || "");
     if (/invalid login/i.test(m)) return "E-mail ou mot de passe incorrect.";
+    if (/not authorized/i.test(m)) return "Pendant le test, seule l'adresse e-mail du propriétaire du site peut créer un compte.";
+    if (/signups? not allowed|signup is disabled/i.test(m)) return "La création de compte est fermée pour l'instant.";
+    if (/security purposes|only request this after/i.test(m)) return "Patientez une minute avant de réessayer.";
+    if (/failed to fetch|networkerror|load failed/i.test(m)) return "Pas de connexion : réessayez dans un instant.";
+    if (/email/i.test(m) && /invalid/i.test(m)) return "Adresse e-mail refusée : vérifiez-la.";
     if (/already registered|already exists/i.test(m)) return "Un compte existe déjà avec cette adresse : connectez-vous.";
     if (/not confirmed/i.test(m)) return "Adresse pas encore confirmée : ouvrez le lien reçu par e-mail.";
     if (/rate limit|too many/i.test(m)) return "Trop d'essais : réessayez dans quelques minutes.";
     if (/password/i.test(m)) return "Mot de passe refusé : choisissez-en un plus long.";
-    return "Cela n'a pas marché. Vérifiez la connexion et réessayez.";
+    return "Cela n'a pas marché" + (m ? " (" + m.slice(0, 90) + ")" : "") + ". Réessayez dans un instant.";
   }
   function act(a) {
     var c;
     if (a === "open") return USER ? formMe() : formIn();
+    if (a === "tab-up" || a === "tab-in") return formIn(a === "tab-up" ? "up" : "in");
+    if (a === "eye") {
+      var f = $("apass"), b = document.querySelector('[data-acct="eye"]');
+      if (f) { f.type = f.type === "password" ? "text" : "password"; if (b) b.textContent = f.type === "password" ? "Afficher" : "Masquer"; }
+      return;
+    }
     if (a === "close") return close();
     if (!SB) return;
     if (a === "in") {
@@ -224,12 +251,15 @@
       if (!(c = creds(true))) return;
       amsg("Création du compte…");
       SB.auth.signUp({ email: c.email, password: c.password, options: { emailRedirectTo: here() } }).then(check).then(function (r) {
-        if (r.data && r.data.session) close();
-        else amsg("Compte créé. Ouvrez le lien reçu par e-mail pour le confirmer, puis connectez-vous.");
+        var u = r.data && r.data.user;
+        if (r.data && r.data.session) return close();
+        if (u && u.identities && !u.identities.length) return amsg("Un compte existe déjà avec cette adresse : touchez « Se connecter ».", 1);
+        lsSet(KNOWN, "1");
+        amsg("Presque fini : ouvrez le lien envoyé à " + c.email + " pour confirmer votre compte. Regardez aussi dans les courriers indésirables.");
       }, function (e) { amsg(why(e), 1); });
     } else if (a === "forgot") {
       var m = (($("amail") || {}).value || "").trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return amsg("Écrivez d'abord votre adresse e-mail.", 1);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) return amsg("Écrivez d'abord votre adresse e-mail dans la première case.", 1);
       SB.auth.resetPasswordForEmail(m, { redirectTo: here() }).then(check).then(function () { amsg("Si un compte existe, un e-mail vient de partir pour choisir un nouveau mot de passe."); }, function (e) { amsg(why(e), 1); });
     } else if (a === "newpass") {
       var p = ($("apass") || {}).value || "";
