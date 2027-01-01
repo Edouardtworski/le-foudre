@@ -1,0 +1,21 @@
+{
+ "releve": "2027-01-01",
+ "whisky": "2027-01-01",
+ "compte": {
+  "ventes": 3724,
+  "offres": 759,
+  "sources": 62,
+  "etiquettes": 65,
+  "variantes": 778,
+  "whiskies": 1486,
+  "historiques": 1102
+ },
+ "sha256": {
+  "adj.js": "b5f50c6871c281fbfcf65c128041fb0ae673d9156737a63388d78f3c5d4fbe6e",
+  "catalogue.js": "f15085f61fd9bc1ce1027584a163494527607d28e0849933e328a9c0c009525d",
+  "data.js": "b30b2877e878b5edcfaa5cca5f44586c993a34ea3063d4a8188d21bcbc4a6221",
+  "whisky-hist.js": "f85e6044eca31b545aa8c4476b372ae9877a0b8879372a42adc75ade9b18856b",
+  "whisky.js": "b6014c07e02dfd58758b13ac617736793753090c731e9fb639ef6fafe4a44214"
+ },
+ "fait_le": "2027-01-01T18:29:34+01:00"
+}

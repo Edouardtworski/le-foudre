@@ -2527,7 +2527,7 @@ function caveCsv() {
 }
 function exportCave() {
   var csv = caveCsv(),
-    name = "cave-le-foudre-" + today() + ".csv";
+    name = "cave-foudre-et-flacons-" + today() + ".csv";
   function say(m) {
     XMSG = m;
     var e = document.getElementById("xmsg");
@@ -2556,7 +2556,7 @@ function exportCave() {
       var c = e && e.code;
       if (c === "declined") say("Export annulé.");
       else if (c === "rate_limited") say("Un export est déjà en cours : réessayez dans un instant.");
-      else say("Export indisponible ici : ouvrez Le Foudre dans Claude sur ordinateur.");
+      else say("Export indisponible sur cet appareil.");
     });
 }
 function caveExtraHtml() {
@@ -2642,7 +2642,7 @@ function brandHtml() {
       return siteDate(k) === DATA.date;
     }).length;
   return (
-    '<div class="brand" aria-label="Le Foudre"><span class="bw">Le Foudre</span><span class="bs">Prix relevés le ' +
+    '<div class="brand" aria-label="Foudre &amp; Flacons"><span class="bw">Foudre &amp; Flacons</span><span class="bs">Prix relevés le ' +
     longDate(DATA.date) +
     " dans " +
     ok +

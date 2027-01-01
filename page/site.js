@@ -1,4 +1,4 @@
-/* Le Foudre, site public : comptes et sauvegarde de la cave de chacun (Supabase).
+/* Foudre & Flacons, site public : comptes et sauvegarde de la cave de chacun (Supabase).
    Chargé après app.js, dont il ne change rien : il lui fournit une « base » qui parle comme celle de la page Claude
    (collection(nom).onSnapshot, doc(chemin).set / delete) et appelle startSync() quand quelqu'un est connecté.
    Sans configuration ou sans connexion, l'appli marche comme avant : la cave reste sur l'appareil. */
@@ -45,13 +45,13 @@
   function ageGate() {
     if (lsGet(ADULT) === "1") return;
     var g = el("div", { id: "agegate", role: "dialog", "aria-modal": "true", "aria-labelledby": "ageh" },
-      '<div class="agebox"><div class="bw">Le Foudre</div><h2 id="ageh">Avez-vous 18 ans ou plus ?</h2>' +
+      '<div class="agebox"><img class="agelogo" src="logo.svg" alt="Foudre &amp; Flacons, le juste prix des spiritueux" width="230" height="219"><h2 id="ageh">Avez-vous 18 ans ou plus ?</h2>' +
       "<p>Ce site parle de spiritueux. Il est réservé aux adultes.</p>" +
       '<button class="cta" id="ageyes">Oui, j\'ai 18 ans ou plus</button><button class="textlink" id="ageno">Non</button>' +
       '<p class="evin">L\'abus d\'alcool est dangereux pour la santé. À consommer avec modération.</p></div>');
     document.body.appendChild(g);
     $("ageyes").addEventListener("click", function () { lsSet(ADULT, "1"); g.remove(); });
-    $("ageno").addEventListener("click", function () { g.querySelector(".agebox").innerHTML = '<div class="bw">Le Foudre</div><h2>Ce site est réservé aux adultes.</h2><p>Merci de votre visite.</p>'; });
+    $("ageno").addEventListener("click", function () { g.querySelector(".agebox").innerHTML = '<img class="agelogo" src="logo.svg" alt="Foudre &amp; Flacons, le juste prix des spiritueux" width="230" height="219"><h2>Ce site est réservé aux adultes.</h2><p>Merci de votre visite.</p>'; });
   }
 
   /* ---------- pied de page ---------- */
