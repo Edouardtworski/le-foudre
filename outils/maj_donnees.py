@@ -154,6 +154,15 @@ def main():
     for nom, brut in a_ecrire.items():
         open(PAGE + "/" + nom, "wb").write(brut)
     manquants = [n for n in NOMS.values() if n not in bilan]
+    for var, nom in NOMS.items():                                  # fichiers non fournis : on décrit la version en place
+        if nom in manquants and os.path.exists(PAGE + "/" + nom):
+            try:
+                r = lire(PAGE + "/" + nom)
+                bilan[nom] = compte(var, r[1])
+                if var in ("DATA", "WK"):
+                    bilan[nom]["date"] = str(r[1].get("date", ""))
+            except Exception:
+                pass
     etat = {"releve": bilan.get("data.js", {}).get("date"), "whisky": bilan.get("whisky.js", {}).get("date"),
             "compte": {k: v for c in bilan.values() for k, v in c.items() if k != "date"},
             "sha256": {n: hashlib.sha256(open(PAGE + "/" + n, "rb").read()).hexdigest() for n in sorted(NOMS.values()) if os.path.exists(PAGE + "/" + n)}}
