@@ -2804,7 +2804,7 @@ function topDeals(u) {
       var s = stat(v[0]);
       if (own[v[0]] > 0 || orders[v[0]]) return;
       if (s.verdict[0] === "good" && s.bo && s.marketL)
-        out.push({ p: p, vid: v[0], price: s.bo.land, pct: Math.round((s.bo.land / s.marketL - 1) * 100), sub: "Neuve, %P % sous le prix habituel" });
+        out.push({ p: p, vid: v[0], price: s.bo.land, pct: Math.round((s.bo.land / s.marketL - 1) * 100), sub: "Neuve, %P % sous le prix médian" });
     });
   });
   allDeals().forEach(function (d) {
@@ -2903,7 +2903,7 @@ function methodHtml() {
   return (
     "<details><summary>Comment les prix sont relevés</summary><p>Chaque matin, les prix et les stocks sont relevés dans " +
     wl.length +
-    " boutiques en ligne, sur eBay et aux enchères Catawiki.</p><p>Le prix livré est le prix affiché plus le port vers la France pour une bouteille. Quand la boutique n'indique pas son port, le prix est donné « + port ».</p><p>« Bon prix » : le meilleur prix livré est au moins 5 % sous le prix habituel, c'est-à-dire la médiane des prix livrés relevés.</p><p>Seconde main : annonces eBay à prix fixe, port compris quand il est connu. Enchères : offre en cours plus les frais d'achat de Catawiki (9 % + 3 €), port en plus.</p></details>" +
+    " boutiques en ligne, sur eBay et aux enchères Catawiki.</p><p>Le prix livré est le prix affiché plus le port vers la France pour une bouteille. Quand la boutique n'indique pas son port, le prix est donné « + port ».</p><p>« Bon prix » : le meilleur prix livré est au moins 5 % sous le prix médian, c'est-à-dire le prix du milieu entre les boutiques relevées le même jour.</p><p>Seconde main : annonces eBay à prix fixe, port compris quand il est connu. Enchères : offre en cours plus les frais d'achat de Catawiki (9 % + 3 €), port en plus.</p></details>" +
     (ko.length ? "<details><summary>" + ko.length + " boutiques non relevées aujourd'hui</summary>" + koHtml(ko) + "</details>" : "") +
     datingHtml() +
     "<details><summary>Boutiques et vendeurs suivis</summary>" +
@@ -3110,10 +3110,10 @@ function priceCard(p, vid) {
       var pc = Math.round((b.price / s.marketL - 1) * 100);
       cmp =
         pc <= -1
-          ? '<p class="good">' + -pc + " % sous le prix habituel, qui est de " + euro(s.marketL) + ".</p>"
+          ? '<p class="good">' + -pc + " % sous le prix médian des boutiques : " + euro(s.marketL) + ".</p>"
           : pc >= 8
-            ? '<p class="bad">' + pc + " % au-dessus du prix habituel, qui est de " + euro(s.marketL) + ".</p>"
-            : "<p>Dans le prix habituel, qui est de " + euro(s.marketL) + ".</p>";
+            ? '<p class="bad">' + pc + " % au-dessus du prix médian des boutiques : " + euro(s.marketL) + ".</p>"
+            : "<p>Proche du prix médian des boutiques : " + euro(s.marketL) + ".</p>";
     } else if (b.kind === "u") {
       var ref = s.bo ? (s.bo.land != null ? s.bo.land : s.bo.p) : null;
       if (ref && b.price < ref)
