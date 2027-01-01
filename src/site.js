@@ -59,6 +59,7 @@
   /* ---------- pied de page ---------- */
   function footer() {
     var f = el("footer", { id: "sitefoot" }, "L'abus d'alcool est dangereux pour la santé. À consommer avec modération.<br>" +
+      '<a href="chartreuse/">Toutes les Chartreuses</a> · <a href="whisky/">Tous les whiskies</a><br>' +
       '<a href="legal.html">Mentions légales, confidentialité, conditions</a>');
     var nav = document.querySelector("nav");
     if (nav && nav.parentNode) nav.parentNode.insertBefore(f, nav); else document.body.appendChild(f);

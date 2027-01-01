@@ -3,7 +3,7 @@ name: Publier le site
 on:
   push:
     branches: [main]
-    paths: ["page/**"]
+    paths: ["page/**", "outils/pages.js", "outils/reglages.json"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
       - name: Vérifier que les scripts démarrent
         run: |
           for f in page/app.js page/site.js page/catalogue.js page/data.js page/adj.js page/whisky.js page/whisky-hist.js page/config.js; do node --check "$f"; done
+      - name: Fabriquer une page par bouteille et par famille
+        run: node outils/pages.js page
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

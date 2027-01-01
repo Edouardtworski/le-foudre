@@ -10,6 +10,7 @@ Le juste prix des spiritueux : prix relevés chaque jour (Chartreuse, whisky), a
 - `src/` : ce qui est propre au site (comptes, styles, mentions légales, logo, icônes). Recopié dans `page/` par `outils/construire.py`.
 - `outils/construire.py` : fabrique `page/` à partir du code de l'appli. Lancé à la main, après relecture du code.
 - `outils/maj_donnees.py` : recopie les relevés du jour dans `page/` après contrôle (simples données, rien de suspect, rien qui a fondu). C'est la seule chose que fait la mise à jour quotidienne.
+- `outils/pages.js` : fabrique à chaque publication une page par bouteille et par famille (non gardées dans le dépôt). `outils/reglages.json` : adresse du site, et `indexable` à passer à `true` le jour de l'ouverture à Google.
 - `outils/logo/faire_logo.py` : redessine le logo en tracés (polices libres Montserrat et Libre Baskerville).
 - `supabase/schema.sql` : la table des caves et ses règles (chacun ne voit et ne change que ses propres lignes).
 
