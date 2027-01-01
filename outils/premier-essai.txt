@@ -1,1 +1,0 @@
-Fichier témoin : la première mise à jour automatique le supprime, pour vérifier qu'elle a bien le droit d'écrire dans le dépôt.
