@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le Foudre · Chartreuse et whisky au meilleur prix</title>
+<meta name="description" content="Le Foudre relève chaque jour les prix des Chartreuses et des whiskies dans les boutiques en ligne, les annonces et les enchères, et garde votre cave.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EEF1EA;color:#1C2B4A;font:15px/1.45 'IBM Plex Sans',Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+p{margin:0 0 6px}
+.app{max-width:480px;margin:0 auto;padding:16px 18px 96px;display:flex;flex-direction:column;gap:14px}
+h1{margin:0;font-size:25px;line-height:1.2;font-weight:600}
+h1.ask{margin-top:4px}
+h2{margin:0}
+.lbl,.sechead h2,.det h4{margin:0;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#4A5670}
+.sechead{margin-top:6px}
+.sub{font-size:13px;color:#4A5670}
+.sub b{color:#1C2B4A;font-weight:600}
+.mute{color:#4A5670}
+.good{color:#1F5A2E;font-weight:500}
+.bad{color:#A3271A;font-weight:500}
+.star{color:#A3271A}
+/* en-tête et recherche */
+.brand{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.brand .bw{font-family:'Special Elite','Courier New',monospace;font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#A3271A}
+.brand .bs{font-size:12px;color:#4A5670}
+.search{width:100%;height:52px;padding:0 14px 0 44px;border:1.5px solid #1C2B4A;border-radius:10px;font-size:16px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231C2B4A' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E") no-repeat 14px center}
+.search::placeholder{color:#4A5670}
+.back,.textlink,.link,.seenbtn{background:transparent;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;text-align:left;color:#1C2B4A}
+.textlink,.link,.seenbtn{text-decoration:underline}
+.back,.textlink{align-self:flex-start}
+/* familles et listes */
+.fams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fam{display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:60px;padding:8px 12px;background:#fff;border:1px solid #C9D2DC;border-radius:10px;text-align:left}
+.fam b{font-size:15px;font-weight:600}
+.more{align-self:center;margin:6px auto 0}
+.fam small{font-size:12px;color:#4A5670}
+.fam.wide{grid-column:1/-1}
+.rows{background:#fff;border:1px solid #C9D2DC;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 14px;background:#fff;border:0;border-top:1px solid #DDE3EA;text-align:left;width:100%}
+.rw:first-child{border-top:0}
+.rt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rt b{font-size:15px;font-weight:600}
+.rt small{font-size:13px;color:#4A5670}
+.rt small.good{color:#1F5A2E;font-weight:500}
+.rp{font:600 16px 'IBM Plex Mono',monospace;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.rp small{font:500 12px 'IBM Plex Sans',system-ui,sans-serif;color:#4A5670}
+.rp small.good{color:#1F5A2E}
+.rp small.bad{color:#A3271A}
+.rn{font-size:13px;font-weight:600;color:#A3271A;white-space:nowrap;flex:none}
+.rn.wait{color:#4A5670}
+.nw{font-style:normal;font-size:11px;font-weight:600;color:#A3271A;border:1px solid #A3271A;border-radius:4px;padding:0 4px;margin-left:6px;vertical-align:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid #1C2B4A;background:#fff;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:#1C2B4A;color:#fff;font-weight:600}
+.sortrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sortrow label{font-size:13px;color:#4A5670;display:flex;align-items:center;gap:6px}
+.sortrow select{width:auto}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid #1C2B4A;border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;border:0;border-left:1.5px solid #1C2B4A;background:#fff;font-size:14px;font-weight:500;padding:0 4px}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:#1C2B4A;color:#fff;font-weight:600}
+/* fiche */
+.fmts{display:flex;gap:6px;flex-wrap:wrap}
+.fmt{min-height:44px;padding:4px 14px;border-radius:8px;border:1px solid #9FB0C4;background:#fff;font-size:14px;font-weight:500;text-align:left}
+.fmt[aria-pressed=true]{background:#1C2B4A;color:#fff;border-color:#1C2B4A;font-weight:600}
+.fmt i{font-style:normal;font-size:11px;font-weight:600;margin-left:6px;border:1px solid currentColor;border-radius:4px;padding:0 4px;white-space:nowrap}
+.fmt.more{border-style:dashed;background:transparent}
+.mises{display:flex;align-items:center;gap:8px;margin:8px 0 2px;font-size:13px;font-weight:600}
+.mises select{flex:1;min-width:0;font:inherit;font-weight:400;padding:7px 8px;border:1px solid #9FB0C4;border-radius:8px;background:#fff;color:inherit;min-height:44px}
+.specs{margin:0;background:#fff;border:1px solid #C9D2DC;border-radius:10px;overflow:hidden}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:9px 14px;border-top:1px solid #DDE3EA;font-size:14px}
+.specs div:first-child{border-top:0}
+.specs dt{color:#4A5670;flex:none}
+.specs dd{margin:0;font-weight:500;text-align:right}
+.specs dd.na{color:#4A5670;font-weight:400}
+.pcard{background:#fff;border:1.5px solid #1C2B4A;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pcard .ph{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard .pp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pcard .pp b{font:600 38px/1 'IBM Plex Mono',monospace}
+.pcard .pp span{font-size:14px;color:#4A5670}
+.pcard p{margin:0;font-size:14px;line-height:1.45}
+.pcard.none{border:1px dashed #9FB0C4;background:transparent}
+.pcard.none .pp b{font:600 22px/1.2 'IBM Plex Sans',system-ui,sans-serif;color:#4A5670}
+.tag{font-size:12px;font-weight:600;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.tag.good{color:#1F5A2E;background:#E3EDE0}
+.tag.high{color:#A3271A;background:#F5E1DD}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;border:0;background:#1C2B4A;color:#fff;font-size:16px;font-weight:600;text-decoration:none;padding:0 16px;text-align:center}
+.go.sec{background:#fff;color:#1C2B4A;border:1.5px solid #1C2B4A}
+.trend{font-size:13px;font-weight:500}
+.trend.down{color:#1F5A2E}
+.trend.up{color:#A3271A}
+.accs{background:#fff;border:1px solid #C9D2DC;border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.acc{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 14px;border:0;border-top:1px solid #C9D2DC;background:#fff;font-size:15px;text-align:left;width:100%}
+.acc:first-child{border-top:0}
+.acc b{font-weight:600}
+.acc span span{color:#4A5670}
+.acc svg{flex:none}
+.accb{padding:0 14px 8px}
+.of{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-top:1px solid #DDE3EA;font-size:14px}
+.of a{color:#1C2B4A;text-decoration:none;font-weight:500;min-width:0}
+.of small{font-weight:400;font-size:12px;color:#4A5670}
+.of b{font:600 15px 'IBM Plex Mono',monospace;white-space:nowrap}
+.of>span{flex:none;text-align:right}
+.of>span:first-child{flex:1;text-align:left;min-width:0}
+.of.old{opacity:.55}
+.ofb{width:100%;background:transparent;border:0;border-top:1px solid #DDE3EA;text-align:left}
+.ofb[aria-pressed=true]{font-weight:600}
+.st{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;background:#E8ECF1;color:#4A5670}
+.st.in{background:#E3EDE0;color:#1F5A2E}
+.st.low{background:#F6E8BF;color:#4A3A0A}
+.st.out{background:#F5E1DD;color:#A3271A}
+.st.used,.st.auc{background:#E8ECF1;color:#1C2B4A}
+.cd{white-space:nowrap}
+/* ma cave, alertes, relevés en magasin */
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.have{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #9FB0C4;background:transparent;font-size:13px;font-weight:500;text-align:center}
+.have[aria-pressed=true]{background:#1C2B4A;color:#fff;border-color:#1C2B4A}
+label.have,label.go{display:flex;align-items:center;justify-content:center;cursor:pointer}
+.rw .have{flex:none}
+.step{display:flex;align-items:center;background:#1C2B4A;color:#fff;border-radius:8px}
+.step button{background:transparent;border:0;color:#fff;font-size:22px;width:44px;height:44px}
+.step span{min-width:34px;text-align:center;font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ordbox{border:1.5px solid #A3271A;border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;color:#A3271A}
+.ordbox .have{background:#A3271A;color:#fff;border-color:#A3271A}
+.ordbox .link{color:#A3271A}
+.wishbox{border:1px dashed #9FB0C4;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.btls{display:flex;flex-direction:column;gap:6px}
+.btl{background:#fff;border:1px solid #C9D2DC;border-radius:10px;padding:6px 12px}
+.bform{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 0}
+.bform label{display:flex;flex-direction:column;font-size:13px;color:#4A5670;gap:3px}
+.bform input,.bform select,.bform textarea,.sortrow select{font-size:15px;padding:9px 10px;border:1px solid #9FB0C4;border-radius:8px;background:#fff;color:#1C2B4A;width:100%;min-height:44px}
+.bform .full{grid-column:1/-1}
+.card{background:#fff;border:1px solid #C9D2DC;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card h2{font-size:18px;font-weight:600}
+.calm{background:#fff;border:1px solid #C9D2DC;border-radius:10px;padding:12px 14px;font-size:14px;color:#4A5670}
+.warnbox{border:1px dashed #A3271A;border-radius:10px;padding:10px 12px;font-size:13px;color:#A3271A}
+.empty{text-align:center;color:#4A5670;padding:24px 10px;font-size:14px}
+/* affaires, nouveautés, blocs repris */
+.alert{background:#fff;border:1.5px solid #1F5A2E;border-radius:10px;padding:10px 14px 4px}
+.alert .h{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;color:#1F5A2E;text-transform:uppercase;letter-spacing:.04em;padding-bottom:6px}
+.alert .rw{padding:8px 0;border-top:1px solid #DDE3EA}
+.alert .rw:first-child{border-top:1px solid #DDE3EA}
+.grp{padding:8px 0;border-top:1px solid #DDE3EA;font-size:14px}
+.grp b{display:block}
+.gl{padding:2px 0}
+.gl a{white-space:nowrap}
+.mini{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #C9D2DC;border-radius:10px;padding:10px 14px;width:100%;text-align:left;color:inherit;text-decoration:none}
+.mini .t{flex:1;min-width:0}
+.mini h3{margin:0;font-size:15px;font-weight:600}
+.mini .s{font-size:13px;color:#4A5670;margin-top:2px}
+.serif{font:600 17px 'IBM Plex Mono',monospace!important;white-space:nowrap}
+.dl{display:flex;align-items:center;gap:8px;background:#fff!important;border:1px solid #C9D2DC!important;border-radius:10px!important;padding:10px 14px;text-align:left;font-size:14px;min-height:44px;width:100%}
+.dl span{flex:1}
+.dl i{font-style:normal;font-size:18px}
+.det{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.hist{color:#4A5670}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.links a{background:#fff;border:1px solid #9FB0C4;text-decoration:none;font-weight:500;font-size:13px;padding:9px 10px;border-radius:8px}
+.pill{font-size:12px;font-weight:600;border-radius:20px;padding:3px 10px;white-space:nowrap;background:#E3EDE0;color:#1F5A2E}
+.pill.high{background:#F5E1DD;color:#A3271A}
+.pill.ok,.pill.none{background:#E8ECF1;color:#1C2B4A}
+.usedline{display:block;border-radius:10px;padding:9px 12px;font-size:14px;background:#E3EDE0;color:#1C2B4A}
+details{font-size:13px;color:#4A5670}
+details summary{cursor:pointer;padding:12px 0;color:#1C2B4A;text-decoration:underline;font-size:14px}
+/* navigation */
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fff;border-top:1px solid #C9D2DC;z-index:5}
+nav button{min-height:60px;background:transparent;border:0;font-size:14px;font-weight:500;color:#4A5670}
+nav button[aria-current=true]{color:#1C2B4A;font-weight:600;box-shadow:inset 0 3px 0 #1C2B4A}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="app" id="app"></main>
+<nav aria-label="Navigation">
+<button data-go="home">Trouver une bouteille</button>
+<button data-go="cave">Ma cave</button>
+</nav>
+<script>
+var SITES={
+ off:["Boutique Chartreuse de Voiron (sur place, pas de vente en ligne)","https://www.chartreuse.fr/la-boutique-chartreuse/"],
+ ath:["Athenaeum","https://athenaeum.com"],
+ theo:["Boutiques de Théophile (produits monastiques)","https://boutiques-theophile.com/39-vin-spiritueux"],
+ apv:["Aux Palais des Vignobles","https://www.auxpalaisdesvignobles.fr/450-chartreuse-diffusion"],
+ chant:["Bénédictines de Chantelle","https://boutique.benedictines-chantelle.com"],
+ vap:["Vente à la Propriété","https://www.ventealapropriete.com"],
+ dalm:["Dal Moro Shop (Italie)","https://dalmoroshop.com"],
+ bern:["Bernardi Karl (Italie)","https://bernardi-karl-shop.com/gb/"],
+ vino:["Vino.com (Italie)","https://vino.com/en/produttore/chartreuse"],
+ flav:["Flaviar (UE)","https://eu.flaviar.com"],
+ vlr:["La Vinothèque La Roche","https://lavinothequelaroche.com"],
+ guyot:["Guyot (Lyon)","https://www.guyot-vins.com"],
+ mall:["Maison Malleval (Lyon)","https://www.malleval.com"],
+ oel:["Abbaye d'Oelenberg","https://boutique.abbaye-oelenberg.com"],
+ xtra:["Xtrawine (Italie)","https://www.xtrawine.com/products/chartreuse-verte"],
+ deca:["Decántalo (Espagne)","https://www.decantalo.com"],
+ lux:["Luxurious Drinks (Pays-Bas)","https://luxuriousdrinks.com/en/chartreuse-green.html"],
+ atida:["Atida Santédiscount (pharmacie en ligne)","https://www.atida.fr/elixir-vegetal-de-la-grande-chartreuse-100ml.html"],
+ illico:["IllicoPharma (pharmacie en ligne)","https://www.illicopharma.com/723-chartreuse-diffusion"],
+ nev:["Nevejan (Belgique)","https://www.nevejan.eu"],
+ fdr:["FineDrams (UE)","https://finedrams.com"],
+ lico:["Licorea (Espagne)","https://www.licorea.com"],
+ twil:["Twil","https://www.twil.fr"],
+ twl:["The Whisky Lodge (Lyon)","https://www.whiskylodge.com"],
+ pcel:["Privateceller (Espagne)","https://privateceller.es"],
+ bienm:["BienManger","https://www.bienmanger.com"],
+ cdis:["Cdiscount","https://www.cdiscount.com"],
+ tdb:["Trésors de Bacchus","https://duckduckgo.com/?q=Tr%C3%A9sors+de+Bacchus+chartreuse"],
+ cmart:["Cave Martinière","https://duckduckgo.com/?q=Cave+Martini%C3%A8re+chartreuse"],
+ sws:["Spirit Wine Select","https://www.spirit-wine-select.com"],
+ lge:["La Grande Épicerie de Paris","https://www.lagrandeepicerie.com"],
+ cns:["Click'n Schluck","https://duckduckgo.com/?q=clicknschluck+chartreuse"],
+ pw:["Pleasure Wine & Arts (bouteilles anciennes)","https://pleasurewine.com"],
+ wq:["Weinquelle (Allemagne)","https://weinquelle.com"],
+ wfr:["Whisky.fr","https://www.whisky.fr/b/chartreuse-1010"],
+ clos:["Clos des Spiritueux","https://www.closdesspiritueux.com/27-brands-chartreuse-liqueur.html"],
+ exc:["Excellence Rhum","https://www.excellencerhum.com/fr/438_chartreuse"],
+ cbb:["Compagnie des Bonnes Bouteilles","https://lacompagniedesbonnesbouteilles.fr/distillerie/les-moines-chartreux/"],
+ gros:["Le Gros Caviste","https://legroscaviste.com/brand/62-chartreuse-peres-chartreux"],
+ cspi:["Cave Spirituelle","https://www.cave-spirituelle.com/fv/2332-chartreuse"],
+ cirl:["Le Comptoir Irlandais","https://www.comptoir-irlandais.com/fr/49-whisky"],
+ calv:["Calais Vins","https://www.calais-vins.com/213-whisky"],
+ nic:["Nicolas","https://www.nicolas.com/fr/LIQUORS/Green-Chartreuse-/p/300293.html"],
+ lpv:["Les Passionnés du Vin","https://www.lespassionnesduvin.com/spiritueux-autres/chartreuse.html"],
+ clv:["Les Clos Vivants","https://www.lesclosvivants.fr/en/produit/917-chartreuse-verte-55-des-peres-chartreux"],
+ vin:["Vinatis","https://www.vinatis.com/chartreuse"],
+ carr:["Carrefour (prix indicatifs)","https://www.carrefour.fr/r/boissons/aperitifs-et-spiritueux/liqueurs-digestifs/liqueurs+marque,chartreuse"],
+ auch:["Auchan (prix dans un magasin choisi)","https://www.auchan.fr/chartreuse-liqueur-chartreuse-verte-55/pr-C916539"],
+ rha:["Rhum Attitude","https://www.rhumattitude.com/en/cave/chartreuse-verte-55-70-cl/"],
+ mah:["Marée Haute","https://www.mareehaute.vin/en/products/chartreuse-verte-70cl-2"],
+ l5c:["Les5Caves","https://www.les5caves.fr/products/les5caves-liqueur-chartreuse-verte-55-70cl"],
+ boi:["Bottle of Italy (Italie)","https://bottleofitaly.com/en/collections/produttore-chartreuse"],
+ cata:["Catawiki","https://www.catawiki.com/fr/"],
+ ideal:["iDealwine","https://www.idealwine.com"],
+ fine:["Finespirits.auction","https://www.finespirits.auction"],
+ wauc:["Whisky.Auction","https://whisky.auction"],
+ twe:["The Whisky Exchange (UK)","https://www.thewhiskyexchange.com"],
+ pin:["Rue Pinard","https://ruepinard.com/collections/chartreuse"],
+ cave:["Cavesa (CH)","https://www.cavesa.ch/en/around-the-wine/spirits-and-liqueurs/chartreuse"],
+ pw:["Pleasure Wine (anciennes)","https://pleasurewine.com/fr/19-liqueurs-chartreuses"],
+ lbpv:["Les Bons Plans du Vin","https://www.lesbonsplansduvin.com/m/chartreuse/"],
+ ddv:["D'or et de vins","https://www.doretdevins.com/chartreuse/"],
+ boss:["Caves Bossetti (Paris, Vincennes, Montgeron)","https://www.caves-bossetti.fr/fr/20-chartreuse"],
+ cdp:["Le Caveau des Pépites","https://www.lecaveaudespepites.com"],
+ cuvs:["Cuvée Shop, Les cavistes de St Laurent","https://www.cuveeshop.com"],
+ cpal:["Cave du Palais","https://www.cavedupalais.shop"],
+ ill:["La cave de l'Ill (Brunstatt)","https://www.lacavedelill.fr/-/-/chartreuse/"],
+ regal:["Régalissime","https://www.regalissime.com/chartreuse-verte-vep.htm"],
+ rbac:["Réserve de Bacchus","https://www.reservedebacchus.fr"],
+ mundo:["Mundovin","https://www.mundovin.com/fr/243-chartreuse"],
+ csv:["La Cave Saint-Vincent (Le Havre)","https://www.caviste-lehavre.fr"],
+ mrou:["Le Mouton Rouge (Megève)","https://www.cave-lemoutonrouge.com/fr/brand/114-chartreuse"],
+ vista:["Vistavin","https://www.vistavin.fr/fr/990-chartreuse"],
+ rmag:["Rhône Magnum (Lyon)","https://venteenligne.rhone-magnum.fr"],
+ pgat:["Pressoir du Gâtinais","https://www.pressoirdugatinais.fr"],
+ baum:["Caves Baumann","https://www.caves-baumann.fr"],
+ lpre:["Le Pressoir","https://www.lepressoir.com/chartreuses/"],
+ vmal:["Vin Malin","https://www.vin-malin.fr"],
+ infw:["Infinities Wines","https://www.infinities-wines.com"],
+ inter:["Interenchères","https://www.interencheres.com"]
+};
+var CATS=[["gamme","Gamme"],["elixir","Élixirs"],["vep","VEP"],["cuvee","Cuvées spéciales"],["genepi","Génépi, liqueurs & crèmes"],["ancien","Tarragone & anciennes"],["whisky","Whiskies"]];
+var RAR={1:"Courante",2:"Édition limitée",3:"Rare"};
+var SL={in:"En stock",low:"Dernières",soon:"Bientôt",out:"Épuisé"};
+/* Boutiques à relever chaque jour par la veille (clés du tableau SITES) */
+var WATCH="wfr exc gros cspi cbb clos lpv clv vin carr rha mah boi ath theo apv chant ideal vap dalm bern vino flav oel xtra atida illico nev fdr lico twil twl pcel bienm cdis tdb cmart sws lge pw lbpv ddv boss cdp cuvs cpal ill regal rbac mundo csv mrou vista rmag pgat baum lpre vmal infw";
+</script>
+<script src="catalogue.js"></script>
+<script src="data.js"></script>
+<script src="adj.js"></script>
+<script>(function(){try{if(!window.ADJ||!ADJ.length)return;var S=DATA.sold=DATA.sold||[],k={};S.forEach(function(x){k[(x.src||"")+"|"+(x.id||x.u||"")]=1});ADJ.forEach(function(x){var q=(x.src||"")+"|"+(x.id||x.u||"");if(x&&typeof x.p==="number"&&!k[q]){k[q]=1;S.push(x)}});S.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:0})}catch(e){}})();</script>
+<script src="whisky.js"></script>
+<script src="whisky-hist.js"></script>
+<script>/* catalogue des whiskies (whisky.js) : chaque référence devient une étiquette de la catégorie « whisky » */
+(function(){try{if(!window.WK||!WK.p||!window.P||!window.DATA)return;
+var have={};P.forEach(function(p){p[7].forEach(function(v){have[v[0]]=1})});
+DATA.offers=DATA.offers||{};DATA.sites=DATA.sites||{};DATA.ship=DATA.ship||{};DATA.newrefs=DATA.newrefs||{};
+var SH=WK.shops||{};
+Object.keys(SH).forEach(function(k){var s=SH[k],c=DATA.sites[k];
+ if(!SITES[k])SITES[k]=[s.name,s.page];
+ if(s.last&&(!c||!c.last||c.last<s.last))DATA.sites[k]={ok:!!s.ok,d:s.d,last:s.last,why:s.why||""};
+ if(s.ship&&!DATA.ship[k])DATA.ship[k]=s.ship});
+function cl(x){return x>=100?String(x/100).replace(".",",")+" L":String(x).replace(".",",")+" cl"}
+window.WKV={};
+WK.p.forEach(function(w){
+ var of=(w[9]||[]).filter(function(o){return SH[o[0]]}).map(function(o){return[o[0],o[1],o[2],"",SH[o[0]].base+o[3]]});
+ if(w[10]&&have[w[10]]){var cur=DATA.offers[w[10]]=DATA.offers[w[10]]||[],has={};cur.forEach(function(o){has[o[0]]=1});of.forEach(function(o){if(!has[o[0]])cur.push(o)});return}
+ var vid=w[0]+"v";if(have[vid]||have[w[0]])return;
+ var ks={};of.forEach(function(o){ks[o[0]]=1});
+ DATA.offers[vid]=of;WKV[vid]=w[0];
+ if(w[11]&&WK.since&&w[11]>WK.since)DATA.newrefs[vid]=w[11];
+ P.push([w[0],w[1],"whisky",1,w[7]!=null?String(w[7]).replace(".",",")+" %":"","",vid,[[vid,cl(w[8]),0,Object.keys(ks)]],{dist:w[2]||"",pays:w[3]||"",region:w[4]||"",type:w[5]||"",age:w[6]!=null?w[6]+" ans":"",fut:"",add:"",emb:w[12]||"",wk:1}]);
+});
+}catch(e){}})();</script>
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
