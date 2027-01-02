@@ -2911,6 +2911,12 @@ function methodHtml() {
     "</details>"
   );
 }
+function nf(n) {
+  return n.toLocaleString("fr-FR") + " référence" + (n > 1 ? "s" : "");
+}
+function secHtml(t, n) {
+  return '<h2 class="sec"><span>' + t + "</span><small>" + nf(n) + "</small></h2>";
+}
 function viewHome() {
   var h = brandHtml();
   h += '<h1 class="ask">Quelle bouteille cherchez-vous ?</h1>' + searchHtml(PH[st.u] || PH[""]) + uniHtml("u", st.u, "seg");
@@ -2974,28 +2980,42 @@ function viewHome() {
             .join("") +
           "</div>";
     }
-  } else
+  } else {
+    /* deux rayons bien séparés, chacun avec son titre et son nombre de bouteilles */
+    var nc = P.filter(function (p) {
+      return uni(p) !== "w";
+    }).length;
     h +=
-      '<h2 class="lbl">Ou choisissez une famille</h2><div class="fams">' +
+      secHtml("Chartreuse", nc) +
+      '<div class="fams">' +
       FAMS.filter(function (f) {
-        return f[0] !== "whisky" || (HASW && st.u !== "c");
+        return f[0] !== "whisky";
       })
         .map(function (f) {
-          return (
-            '<button class="fam' +
-            (f[0] === "whisky" ? " wide" : "") +
-            '" data-go="list" data-arg="' +
-            f[0] +
-            '"><b>' +
-            f[1] +
-            "</b><small>" +
-            f[2] +
-            "</small></button>"
-          );
+          return '<button class="fam" data-go="list" data-arg="' + f[0] + '"><b>' + f[1] + "</b><small>" + f[2] + "</small></button>";
         })
         .join("") +
       "</div>";
-  h += '<h2 class="lbl">À saisir aujourd\'hui</h2>' + wishAlerts(st.u) + dealRowsHtml(st.u);
+    if (HASW && st.u !== "c") {
+      var wa = P.filter(function (p) {
+          return uni(p) === "w";
+        }),
+        wn = wCount(wa);
+      h +=
+        secHtml("Whisky", wa.length) +
+        '<div class="fams">' +
+        WTOP.filter(function (c) {
+          return wn[c];
+        })
+          .slice(0, 3)
+          .map(function (c) {
+            return '<button class="fam" data-go="list" data-arg="whisky" data-wp="' + esc(c) + '"><b>' + esc(wpLabel(c)) + "</b><small>" + nf(wn[c]) + "</small></button>";
+          })
+          .join("") +
+        '<button class="fam" data-go="list" data-arg="whisky"><b>Tous les whiskies</b><small>Tous pays</small></button></div>';
+    }
+  }
+  h += '<h2 class="sec">À saisir aujourd\'hui</h2>' + wishAlerts(st.u) + dealRowsHtml(st.u);
   h += '<div class="sub">Tous les prix sont donnés livrés chez vous, port compris, quand le port est connu.</div>';
   h += '<button class="textlink" data-go="deals">Toutes les affaires et nouveautés du jour</button>';
   return h + methodHtml();
