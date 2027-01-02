@@ -4109,6 +4109,8 @@ function ageIn(p) {
 }
 function rowLead(p, v) {
   var a = [];
+  /* le pays d'un whisky, sauf dans la liste d'un seul pays où il est déjà dans le titre */
+  if (uni(p) === "w" && wf(p).pays && !(st.view === "list" && st.wp && st.wp !== "*")) a.push(wf(p).pays);
   if (uni(p) === "w" && ageIn(p)) a.push(ageIn(p));
   if (v[1]) a.push(v[1]);
   return a.length ? esc(a.join(" · ")) + " · " : "";
