@@ -72,7 +72,6 @@ const clean = s => String(s || "").split(/(?<=[.!?])\s+/).filter(x => !/Vault|À
 const refs = [];
 for (const p of P) {
   const w = p[2] === "whisky", f = p[8] || {};
-  if (p[0] === "wkysh") continue;                   // bouteille non identifiée
   const vars = p[7].map(v => ({ vid: v[0], name: v[1], of: offers(v[0]), sold: SOLD[v[0]] || [] }));
   const r = { id: p[0], name: p[1], cat: p[2], w, f, deg: p[4], note: clean(p[5]), vars, ref: vars.find(v => v.vid === p[6]) || vars[0] };
   r.all = vars.flatMap(v => v.of);

@@ -531,7 +531,6 @@ var WKH={
 "wkmacallan12sherryc70":[["2027-01-01",109,109,1]],
 "wkspringbank10c70":[["2027-01-01",75,75,1]],
 "wkdufftown18c70":[["2027-01-01",99.5,99.5,1]],
-"wksoutherncomfortc70":[["2027-01-01",30,30,1]],
 "wkthebuskergrc70":[["2027-01-01",37.95,37.95,1]],
 "wkcompassboxcrimsonc70":[["2027-01-01",79.95,79.95,1]],
 "wkglenmorangie12c70":[["2027-01-01",44.95,44.95,1]],
