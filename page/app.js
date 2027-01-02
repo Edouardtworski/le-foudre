@@ -766,7 +766,7 @@ var ORD = [
 ];
 var MISES = {
   verte: [
-    "Depuis 1840. L'année se lit sur le code de la capsule (voir « Dater une bouteille » en bas de page).",
+    "Depuis 1840. L'année se lit sur le code de la capsule (voir « Dater une bouteille de Chartreuse » à l'accueil).",
     "2006, 2017, 2020, 2021, 2022, 2023, 2024, 2025, 2026",
   ],
   jaune: ["Depuis 1840. L'année se lit sur le code de la capsule.", "2019, 2020, 2021, 2023, 2024, 2025, 2026"],
@@ -808,7 +808,7 @@ function infoHtml(p) {
 }
 function datingHtml() {
   return (
-    "<details><summary>Dater une bouteille</summary>" +
+    "<details><summary>Dater une bouteille de Chartreuse</summary>" +
     "<p><b>Code de la capsule (depuis le début des années 1990) :</b> la lettre L suivie de six chiffres. Les trois premiers, ajoutés à 1084, donnent l'année de mise. Les trois derniers donnent le jour de l'année. Exemple : L940004, soit 940 + 1084 = 2024.</p>" +
     "<p><b>VEP, MOF et cuvées annuelles :</b> l'année de mise est imprimée au dos.</p>" +
     "<p><b>Fourvoirie (avant 1903, puis 1932-1935) :</b> mention Fourvoirie, verre soufflé, bouchon sous cire.</p>" +
@@ -2896,16 +2896,11 @@ function wishAlerts(u) {
 function methodHtml() {
   var wl = WL.filter(function (k) {
       return SITES[k];
-    }),
-    ko = wl.filter(function (k) {
-      return siteDate(k) !== DATA.date;
     });
   return (
     "<details><summary>Comment les prix sont relevés</summary><p>Chaque matin, les prix et les stocks sont relevés dans " +
     wl.length +
     " boutiques en ligne, sur eBay et aux enchères Catawiki.</p><p>Le prix livré est le prix affiché plus le port vers la France pour une bouteille. Quand la boutique n'indique pas son port, le prix est donné « + port ».</p><p>« Bon prix » : le meilleur prix livré est au moins 5 % sous le prix médian, c'est-à-dire le prix du milieu entre les boutiques relevées le même jour.</p><p>Seconde main : annonces eBay à prix fixe, port compris quand il est connu. Enchères : offre en cours plus les frais d'achat de Catawiki (9 % + 3 €), port en plus.</p></details>" +
-    (ko.length ? "<details><summary>" + ko.length + " boutiques non relevées aujourd'hui</summary>" + koHtml(ko) + "</details>" : "") +
-    datingHtml() +
     "<details><summary>Boutiques et vendeurs suivis</summary>" +
     shopsHtml() +
     "</details>"
@@ -3000,7 +2995,8 @@ function viewHome() {
         })
         .join("") +
       "</div>" +
-      grabHtml("c");
+      grabHtml("c") +
+      datingHtml();
     if (HASW && st.u !== "c") {
       var wa = P.filter(function (p) {
           return uni(p) === "w";
