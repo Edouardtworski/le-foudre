@@ -7,15 +7,15 @@
   "sources": 62,
   "etiquettes": 65,
   "variantes": 778,
-  "whiskies": 1485,
-  "historiques": 1101
+  "whiskies": 1483,
+  "historiques": 1099
  },
  "sha256": {
   "adj.js": "bca710275cc7266928a9aab4bcd8492ddd224ef7cbe0cbd0b8877a9552b8c615",
   "catalogue.js": "9619557b46625d50ec260e8fc472745f4d3d7b1e2ad19c3c8ba8ca83612ba89d",
   "data.js": "b30b2877e878b5edcfaa5cca5f44586c993a34ea3063d4a8188d21bcbc4a6221",
-  "whisky-hist.js": "9765a78749657614e51c8747926235c73f13a8fd56a4730b221ac455721ab4f7",
-  "whisky.js": "e796f0add57f257a7bb596cdb3b331cc2f9412bad5e7055073f1ba0ccdc6e2a7"
+  "whisky-hist.js": "5f26008f9a504725cf5729e895f276c418a486b1442163500aebaee7597354ca",
+  "whisky.js": "661f80e850cbee4ba2057c97b25922b2ca20776fe4290716197a1246d349492d"
  },
- "fait_le": "2027-01-02T16:31:54+01:00"
+ "fait_le": "2027-01-02T16:34:43+01:00"
 }
